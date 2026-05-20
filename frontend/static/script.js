@@ -147,32 +147,19 @@ function toggleDay(key) {
 function loadDemo() {
   state.selectedDays = ["Mon","Tue","Wed","Thu","Fri"];
   state.divisions    = ["Div A","Div B","Div C","Div D","Div E"];
+  const demoSubjects = [
+    { name:"pec",  teacher:"dgf",   lecturesPerWeek:3, hasLab:true, labSessionsPerWeek:1 },
+    { name:"mdm",  teacher:"svfd",  lecturesPerWeek:3, hasLab:true, labSessionsPerWeek:1 },
+    { name:"os",   teacher:"dfb",   lecturesPerWeek:2, hasLab:true, labSessionsPerWeek:1 },
+    { name:"cn",   teacher:"dvfd",  lecturesPerWeek:2, hasLab:true, labSessionsPerWeek:1 },
+    { name:"wdad", teacher:"xcv c", lecturesPerWeek:3, hasLab:true, labSessionsPerWeek:2 },
+  ];
   state.divisionSubjects = {
-    "Div A": [
-      { name:"Mathematics",      teacher:"Mr. Sharma",  lecturesPerWeek:4 },
-      { name:"Physics",          teacher:"Dr. Patel",   lecturesPerWeek:3 },
-      { name:"Computer Science", teacher:"Mr. Mehta",   lecturesPerWeek:3 },
-    ],
-    "Div B": [
-      { name:"Mathematics",      teacher:"Mr. Sharma",  lecturesPerWeek:4 },
-      { name:"Chemistry",        teacher:"Ms. Verma",   lecturesPerWeek:3 },
-      { name:"Biology",          teacher:"Dr. Singh",   lecturesPerWeek:3 },
-    ],
-    "Div C": [
-      { name:"Mathematics",      teacher:"Dr. Roy",     lecturesPerWeek:4 },
-      { name:"Physics",          teacher:"Dr. Patel",   lecturesPerWeek:3 },
-      { name:"Computer Science", teacher:"Mr. Mehta",   lecturesPerWeek:2 },
-    ],
-    "Div D": [
-      { name:"Mathematics",      teacher:"Dr. Roy",     lecturesPerWeek:4 },
-      { name:"Chemistry",        teacher:"Ms. Verma",   lecturesPerWeek:3 },
-      { name:"History",          teacher:"Mr. Khan",    lecturesPerWeek:2 },
-    ],
-    "Div E": [
-      { name:"Physics",          teacher:"Dr. Patel",   lecturesPerWeek:3 },
-      { name:"Chemistry",        teacher:"Ms. Verma",   lecturesPerWeek:2 },
-      { name:"English",          teacher:"Mrs. Kapoor", lecturesPerWeek:3 },
-    ],
+    "Div A": demoSubjects.map(s => ({ ...s })),
+    "Div B": demoSubjects.map(s => ({ ...s })),
+    "Div C": demoSubjects.map(s => ({ ...s })),
+    "Div D": demoSubjects.map(s => ({ ...s })),
+    "Div E": demoSubjects.map(s => ({ ...s })),
   };
   state.rooms = ["Room 101","Room 102","Room 103","Lab A","Lab B"];
   state.slots = ["9-10 AM","10-11 AM","11-12 PM","1-2 PM","2-3 PM","3-4 PM"];
@@ -205,19 +192,34 @@ function removeDivision(div) {
   renderDivisions(); renderDivSelector(); renderSubjects(); renderDivTotalsBar();
 }
 
+function toggleLabInputs() {
+  const hasLab = document.getElementById("subj-has-lab")?.checked;
+  const labInp = document.getElementById("subj-lab-sessions");
+  if (labInp) labInp.style.display = hasLab ? "block" : "none";
+}
+
 function addSubject() {
   if (!state.activeDivTab) { showError("Select a division first."); return; }
   const name     = document.getElementById("subj-name").value.trim();
   const teacher  = document.getElementById("subj-teacher").value.trim();
-  const lectures = parseInt(document.getElementById("subj-lectures").value) || 3;
+  const lectures = parseInt(document.getElementById("subj-lectures").value, 10) || 3;
+  const hasLab   = document.getElementById("subj-has-lab")?.checked || false;
+  const labSessions = parseInt(document.getElementById("subj-lab-sessions")?.value, 10) || 1;
   if (!name)    { flashInput("subj-name");    return; }
   if (!teacher) { flashInput("subj-teacher"); return; }
-  
-  state.divisionSubjects[state.activeDivTab].push({ name, teacher, lecturesPerWeek: lectures });
+  if (lectures < 1) { showError("Theory lectures per week must be at least 1."); return; }
+  if (hasLab && labSessions < 1) { showError("Lab sessions per week must be at least 1."); return; }
+
+  const subj = { name, teacher, lecturesPerWeek: lectures, hasLab };
+  if (hasLab) subj.labSessionsPerWeek = labSessions;
+
+  state.divisionSubjects[state.activeDivTab].push(subj);
   renderSubjects(); renderDivTotalsBar();
-  
-  document.getElementById("subj-name").value     = "";
-  document.getElementById("subj-teacher").value  = "";
+
+  document.getElementById("subj-name").value = "";
+  document.getElementById("subj-teacher").value = "";
+  document.getElementById("subj-has-lab").checked = false;
+  toggleLabInputs();
 }
 
 function removeSubject(div, i) {
@@ -301,13 +303,18 @@ function renderSubjects() {
   const i = state.divisions.indexOf(state.activeDivTab);
   const c = dc(i);
   const subjects = state.divisionSubjects[state.activeDivTab];
-  list.innerHTML = subjects.map((s, idx) => `
+  list.innerHTML = subjects.map((s, idx) => {
+    const labPart = s.hasLab
+      ? ` <span style="opacity:0.55">|</span> 🔬 ${s.labSessionsPerWeek || 1} lab×2hr/wk`
+      : "";
+    return `
     <div class="tag" style="background:${c.bg};border-color:${c.border};color:${c.text}">
       📖 <strong>${esc(s.name)}</strong>
       <span style="opacity:0.55">|</span> 👤 ${esc(s.teacher)}
-      <span style="opacity:0.55">| ${s.lecturesPerWeek}×/wk</span>
+      <span style="opacity:0.55">| ${s.lecturesPerWeek} theory/wk</span>${labPart}
       <button class="tag-remove" onclick="removeSubject('${esc(state.activeDivTab)}',${idx})" title="Remove">✕</button>
-    </div>`).join("") || `<span style="font-size:0.8rem;color:gray;">No subjects added.</span>`;
+    </div>`;
+  }).join("") || `<span style="font-size:0.8rem;color:gray;">No subjects added.</span>`;
 }
 
 function renderDivTotalsBar() {
@@ -323,7 +330,11 @@ function renderDivTotalsBar() {
 
   const totals = state.divisions.map(div => ({
     div,
-    total: (state.divisionSubjects[div] || []).reduce((s, x) => s + x.lecturesPerWeek, 0),
+    total: (state.divisionSubjects[div] || []).reduce((s, x) => {
+      let n = x.lecturesPerWeek || 0;
+      if (x.hasLab) n += (x.labSessionsPerWeek || 1) * 2;
+      return s + n;
+    }, 0),
   }));
   const maxT   = Math.max(...totals.map(t => t.total), 1);
   const allEq  = new Set(totals.map(t => t.total)).size === 1;
@@ -369,6 +380,15 @@ async function generateTimetable() {
   if (!state.divisions.length)        { showError("Add at least one division (Step 2)."); return; }
   if (!state.rooms.length)            { showError("Add at least one room (Step 4)."); return; }
   if (!state.slots.length)            { showError("Add at least one time slot (Step 5)."); return; }
+  if (state.slots.length < 2)         { showError("Need at least 2 time slots for 2-hour lab sessions."); return; }
+
+  const needsLab = state.divisions.some(div =>
+    (state.divisionSubjects[div] || []).some(s => s.hasLab)
+  );
+  if (needsLab && !state.rooms.some(r => /lab/i.test(r))) {
+    showError("Add at least one room with 'Lab' in the name for lab sessions (e.g. Lab A).");
+    return;
+  }
 
   setLoading(true);
   try {
@@ -545,20 +565,23 @@ function buildTimetableHTML(entries, days, slots) {
 
   const headCols = days.map(d => `<th>${esc(d)}</th>`).join("");
   
-  const rows = slots.map(sl => {
+  const rows = slots.map((sl, si) => {
     const cells = days.map(d => {
-      const es = grid[d][sl];
-      if (!es || !es.length) return `<td><div class="cell-empty"></div></td>`;
-      return `<td>${es.map(e => {
-        const conflictCls = e.conflicted ? "c-multi" : "";
-        const warnCls = e.loadWarning ? "c-load" : "";
-        return `
-        <div class="cell-entry ${conflictCls} ${warnCls}">
-          <div class="cell-subj">${esc(e.subject)}</div>
-          <div class="cell-detail">👤 ${esc(e.teacher)}</div>
-          <div class="cell-detail">🏛️ ${esc(e.room)}</div>
-        </div>`;
-      }).join("")}</td>`;
+      const es = grid[d][sl] || [];
+      const contOnly = es.length > 0 && es.every(e => e.labBlockCont);
+      if (contOnly) return "";
+
+      const startLab = es.find(e => e.labBlockStart);
+      if (startLab) {
+        const nextSl = slots[si + 1];
+        const span = nextSl && (grid[d][nextSl] || []).some(e =>
+          e.labBlockCont && e.subject === startLab.subject && e.day === d
+        ) ? 2 : 1;
+        return `<td rowspan="${span}">${renderCellEntry(startLab, true)}</td>`;
+      }
+
+      if (!es.length) return `<td><div class="cell-empty"></div></td>`;
+      return `<td>${es.map(e => renderCellEntry(e, false)).join("")}</td>`;
     }).join("");
     return `<tr><th>${esc(sl)}</th>${cells}</tr>`;
   }).join("");
@@ -567,6 +590,23 @@ function buildTimetableHTML(entries, days, slots) {
     <thead><tr><th>Slot</th>${headCols}</tr></thead>
     <tbody>${rows}</tbody>
   </table>`;
+}
+
+function renderCellEntry(e, isLabBlock) {
+  const conflictCls = e.conflicted ? "c-multi" : "";
+  const warnCls = e.loadWarning ? "c-load" : "";
+  const isLab = (e.sessionType || "").toLowerCase() === "lab";
+  const labCls = isLabBlock ? " cell-lab-block" : "";
+  const labBadge = isLab ? `<div class="cell-lab-badge">🔬 Lab · 2 hr</div>` : "";
+  const slotNote = isLabBlock && e.slot ? `<div class="cell-detail">🕐 ${esc(e.slot)} – next slot</div>` : "";
+  return `
+    <div class="cell-entry ${conflictCls} ${warnCls}${labCls}">
+      ${labBadge}
+      <div class="cell-subj">${esc(e.subject)}</div>
+      <div class="cell-detail">👤 ${esc(e.teacher)}</div>
+      <div class="cell-detail">🏛️ ${esc(e.room)}</div>
+      ${slotNote}
+    </div>`;
 }
 
 /* ══════════════════════════════════════════════

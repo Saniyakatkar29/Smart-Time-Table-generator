@@ -1,8 +1,8 @@
 # Python
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
+*$py.class
+*.so
 .Python
 build/
 develop-eggs/
@@ -16,35 +16,57 @@ parts/
 sdist/
 var/
 wheels/
+share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+MANIFEST
 
-# Virtual Environment
+# Virtual environments
 venv/
-ENV/
 .venv/
+ENV/
+env/
 
-# Environment Variables
+# Environment & secrets
 .env
+.env.*
 .flaskenv
+*.pem
+credentials.json
 
-# IDEs
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Flask / logs
+*.log
+instance/
+
+# IDEs & editors
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
 
 # OS
 .DS_Store
 Thumbs.db
+Desktop.ini
 
+# Cursor / local agent (optional local-only files)
+.cursor/
 
+# Project-specific (local notes — keep out of repo if not shared)
 algorithm_and_models.txt
-.venv/
-__pycache__/
-*.pyc
-.DS_Store
-.venv/
-.venv/
-__pycache__/
-*.pyc
-.DS_Store
+
+# Large / regenerated ML artifacts (optional — remove lines if you commit models)
+# Final_Outputs/*.keras
+# Final_Outputs/*.pkl

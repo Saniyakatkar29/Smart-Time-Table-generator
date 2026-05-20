@@ -1,0 +1,3 @@
+# Optional: only needed to train or re-export the LSTM (not for running the web server)
+tensorflow>=2.21.0
+tf2onnx>=1.16.0

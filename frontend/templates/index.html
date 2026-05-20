@@ -49,12 +49,19 @@
       <div id="load-balance-badge" class="load-balance-badge" style="display:none"></div>
     </div>
     <div id="div-selector" class="div-tabs"></div>
-    <div class="add-form">
+    <div class="add-form add-form-subjects">
       <input id="subj-name" class="form-input" type="text" placeholder="Subject name"/>
       <input id="subj-teacher" class="form-input" type="text" placeholder="Teacher name"/>
-      <input id="subj-lectures" class="form-input" type="number" value="3"/>
+      <input id="subj-lectures" class="form-input" type="number" min="1" value="3" title="Theory lectures per week (1 slot each)"/>
+      <label class="lab-check-label" title="Schedule as 2-hour consecutive lab blocks">
+        <input type="checkbox" id="subj-has-lab" onchange="toggleLabInputs()"/>
+        <span>Has lab (2 hr)</span>
+      </label>
+      <input id="subj-lab-sessions" class="form-input lab-sessions-input" type="number" min="1" max="5" value="1"
+             title="Number of 2-hour lab blocks per week" style="display:none"/>
       <button id="add-subj-btn" class="btn btn-secondary" onclick="addSubject()">+ Add</button>
     </div>
+    <p class="hint">Theory uses one slot per lecture. Lab subjects get 2 consecutive hours per lab session.</p>
     <div id="subjects-list" class="tag-list"></div>
     <div id="div-totals-bar" class="div-totals-bar" style="display:none"></div>
   </section>

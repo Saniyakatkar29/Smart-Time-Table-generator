@@ -144,7 +144,24 @@ body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color
 .div-total-num  { width: 28px; text-align: right; color: var(--text-2); font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
 
 /* ── Inputs ──────────────────────────────────────────────── */
-.add-form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.add-form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
+.add-form-subjects .form-input { min-width: 120px; }
+.lab-check-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 0.82rem; color: var(--sky); cursor: pointer;
+  padding: 8px 12px; border-radius: var(--r-sm);
+  border: 1px solid rgba(56,189,248,0.25); background: var(--sky-dim);
+}
+.lab-check-label input { accent-color: var(--sky); width: 16px; height: 16px; }
+.lab-sessions-input { max-width: 88px; }
+.cell-lab-badge {
+  display: inline-block; font-size: 0.62rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--sky); background: var(--sky-dim);
+  border: 1px solid rgba(56,189,248,0.35);
+  padding: 2px 6px; border-radius: 4px; margin-bottom: 4px;
+}
+.cell-entry.cell-lab-block { border-color: rgba(56,189,248,0.45); min-height: 88px; }
 .form-input {
   flex: 1; min-width: 130px;
   background: rgba(255,255,255,0.04); border: 1px solid var(--border);

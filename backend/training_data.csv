@@ -1,47 +1,126 @@
-division,subject,teacher,room,day,slot,conflicted,teacherClash,roomClash,divSlotClash,loadWarning
-Div A,Physics,Dr. Patel,Lab A,Tue,1-2 PM,False,False,False,False,False
-Div A,Physics,Dr. Patel,Lab A,Thu,1-2 PM,False,False,False,False,False
-Div A,Computer Science,Mr. Mehta,Room 102,Thu,9-10 AM,False,False,False,False,False
-Div A,Mathematics,Mr. Sharma,Room 102,Fri,9-10 AM,False,False,False,False,False
-Div A,Mathematics,Mr. Sharma,Lab A,Mon,2-3 PM,False,False,False,False,False
-Div A,Computer Science,Mr. Mehta,Room 101,Mon,3-4 PM,False,False,False,False,False
-Div A,Physics,Dr. Patel,Lab B,Fri,2-3 PM,False,False,False,False,False
-Div A,Computer Science,Mr. Mehta,Lab A,Thu,3-4 PM,False,False,False,False,False
-Div A,Mathematics,Mr. Sharma,Room 102,Wed,3-4 PM,False,False,False,False,False
-Div A,Mathematics,Mr. Sharma,Room 101,Wed,1-2 PM,False,False,False,False,False
-Div B,Biology,Dr. Singh,Room 102,Mon,1-2 PM,False,False,False,False,False
-Div B,Mathematics,Mr. Sharma,Room 102,Tue,2-3 PM,False,False,False,False,False
-Div B,Mathematics,Mr. Sharma,Room 102,Mon,9-10 AM,False,False,False,False,False
-Div B,Chemistry,Ms. Verma,Room 103,Tue,9-10 AM,False,False,False,False,False
-Div B,Biology,Dr. Singh,Lab B,Wed,3-4 PM,False,False,False,False,False
-Div B,Mathematics,Mr. Sharma,Room 102,Fri,2-3 PM,False,False,False,False,False
-Div B,Biology,Dr. Singh,Lab A,Tue,10-11 AM,False,False,False,False,False
-Div B,Chemistry,Ms. Verma,Room 103,Thu,10-11 AM,False,False,False,False,False
-Div B,Mathematics,Mr. Sharma,Room 101,Wed,10-11 AM,False,False,False,False,False
-Div B,Chemistry,Ms. Verma,Room 101,Tue,1-2 PM,False,False,False,False,True
-Div C,Physics,Dr. Patel,Room 102,Fri,1-2 PM,False,False,False,False,False
-Div C,Mathematics,Dr. Roy,Lab A,Mon,11-12 PM,False,False,False,False,False
-Div C,Mathematics,Dr. Roy,Lab A,Mon,1-2 PM,False,False,False,False,False
-Div C,Mathematics,Dr. Roy,Room 103,Fri,3-4 PM,False,False,False,False,False
-Div C,Physics,Dr. Patel,Lab B,Thu,11-12 PM,False,False,False,False,False
-Div C,Computer Science,Mr. Mehta,Lab B,Mon,9-10 AM,False,False,False,False,False
-Div C,Mathematics,Dr. Roy,Room 103,Wed,3-4 PM,False,False,False,False,False
-Div C,Physics,Dr. Patel,Room 101,Wed,2-3 PM,False,False,False,False,False
-Div C,Computer Science,Mr. Mehta,Lab B,Mon,10-11 AM,False,False,False,False,True
-Div D,History,Mr. Khan,Room 101,Thu,11-12 PM,False,False,False,False,False
-Div D,Mathematics,Dr. Roy,Room 102,Tue,3-4 PM,False,False,False,False,False
-Div D,Chemistry,Ms. Verma,Room 103,Mon,10-11 AM,False,False,False,False,False
-Div D,History,Mr. Khan,Room 103,Thu,1-2 PM,False,False,False,False,False
-Div D,Chemistry,Ms. Verma,Room 102,Thu,2-3 PM,False,False,False,False,False
-Div D,Chemistry,Ms. Verma,Room 103,Mon,3-4 PM,False,False,False,False,False
-Div D,Mathematics,Dr. Roy,Room 101,Wed,11-12 PM,False,False,False,False,False
-Div D,Mathematics,Dr. Roy,Room 103,Mon,2-3 PM,False,False,False,False,False
-Div D,Mathematics,Dr. Roy,Lab B,Fri,10-11 AM,False,False,False,False,False
-Div E,English,Mrs. Kapoor,Room 101,Mon,11-12 PM,False,False,False,False,False
-Div E,Physics,Dr. Patel,Lab A,Thu,2-3 PM,False,False,False,False,False
-Div E,English,Mrs. Kapoor,Lab A,Tue,9-10 AM,False,False,False,False,False
-Div E,Chemistry,Ms. Verma,Lab B,Fri,11-12 PM,False,False,False,False,False
-Div E,Physics,Dr. Patel,Lab B,Thu,10-11 AM,False,False,False,False,True
-Div E,English,Mrs. Kapoor,Lab A,Tue,3-4 PM,False,False,False,False,False
-Div E,Chemistry,Ms. Verma,Lab B,Wed,1-2 PM,False,False,False,False,False
-Div E,Physics,Dr. Patel,Lab A,Wed,9-10 AM,False,False,False,False,False
+division,subject,teacher,room,day,slot,sessionType,lstmScore,conflicted,teacherClash,roomClash,divSlotClash,loadWarning,labBlockStart,labBlockCont
+Div A,cn,adf,Lab A,Thu,9-10 AM,Theory,0.873,False,False,False,False,False,False,False
+Div A,mdm,asdf,Lab A,Mon,9-10 AM,Theory,0.705,False,False,False,False,False,False,False
+Div A,wdad,adfg,Lab A,Mon,11-12 PM,Lab,0.772,False,False,False,False,False,True,False
+Div A,wdad,adfg,Lab A,Mon,1-2 PM,Lab,0.772,False,False,False,False,False,False,True
+Div A,os,asd,Lab A,Tue,9-10 AM,Lab,0.889,False,False,False,False,False,True,False
+Div A,os,asd,Lab A,Tue,10-11 AM,Lab,0.889,False,False,False,False,False,False,True
+Div A,wdad,adfg,Lab C,Wed,9-10 AM,Lab,0.827,False,False,False,False,False,True,False
+Div A,wdad,adfg,Lab C,Wed,10-11 AM,Lab,0.827,False,False,False,False,False,False,True
+Div A,wdad,adfg,Room 101,Fri,9-10 AM,Theory,0.833,False,False,False,False,False,False,False
+Div A,os,asd,Lab D,Wed,11-12 PM,Theory,0.824,False,False,False,False,False,False,False
+Div A,mdm,asdf,Room 101,Fri,10-11 AM,Theory,0.678,False,False,False,False,False,False,False
+Div A,cn,adf,Lab A,Thu,10-11 AM,Lab,0.851,False,False,False,False,False,True,False
+Div A,cn,adf,Lab A,Thu,11-12 PM,Lab,0.851,False,False,False,False,False,False,True
+Div A,pec,asdf,Lab A,Tue,11-12 PM,Lab,0.814,False,False,False,False,False,True,False
+Div A,pec,asdf,Lab A,Tue,1-2 PM,Lab,0.814,False,False,False,False,False,False,True
+Div A,mdm,asdf,Lab A,Fri,11-12 PM,Lab,0.651,False,False,False,False,False,True,False
+Div A,mdm,asdf,Lab A,Fri,1-2 PM,Lab,0.651,False,False,False,False,False,False,True
+Div A,pec,asdf,Lab F,Wed,2-3 PM,Theory,0.602,False,False,False,False,False,False,False
+Div A,wdad,adfg,Lab A,Mon,10-11 AM,Theory,0.809,False,False,False,False,False,False,False
+Div A,wdad,adfg,Room 203,Fri,2-3 PM,Theory,0.579,False,False,False,False,False,False,False
+Div A,pec,asdf,Room 103,Thu,1-2 PM,Theory,0.714,False,False,False,False,False,False,False
+Div A,mdm,asdf,Lab F,Thu,3-4 PM,Theory,0.454,False,False,False,False,False,False,False
+Div A,cn,adf,Lab B,Wed,1-2 PM,Theory,0.7,False,False,False,False,False,False,False
+Div A,os,asd,Lab E,Thu,2-3 PM,Theory,0.62,False,False,False,False,False,False,False
+Div A,pec,asdf,Lab C,Tue,3-4 PM,Theory,0.287,False,False,False,False,False,False,False
+Div B,os,wer,Room 101,Thu,9-10 AM,Theory,0.892,False,False,False,False,False,False,False
+Div B,pec,adsdd,Lab A,Fri,9-10 AM,Lab,0.875,False,False,False,False,False,True,False
+Div B,pec,adsdd,Lab A,Fri,10-11 AM,Lab,0.875,False,False,False,False,False,False,True
+Div B,mdm,assf,Room 101,Mon,9-10 AM,Theory,0.708,False,False,False,False,False,False,False
+Div B,wdad,dfgh,Room 101,Tue,9-10 AM,Theory,0.836,False,False,False,False,False,False,False
+Div B,mdm,assf,Lab A,Wed,9-10 AM,Lab,0.705,False,False,False,False,False,True,False
+Div B,mdm,assf,Lab A,Wed,10-11 AM,Lab,0.705,False,False,False,False,False,False,True
+Div B,pec,adsdd,Room 101,Thu,10-11 AM,Theory,0.858,False,False,False,False,False,False,False
+Div B,pec,adsdd,Room 101,Mon,10-11 AM,Theory,0.858,False,False,False,False,False,False,False
+Div B,mdm,assf,Room 101,Tue,10-11 AM,Theory,0.68,False,False,False,False,False,False,False
+Div B,cn,dfgh,Room 101,Thu,11-12 PM,Theory,0.815,False,False,False,False,False,False,False
+Div B,mdm,assf,Room 101,Wed,1-2 PM,Theory,0.61,False,False,False,False,False,False,False
+Div B,cn,dfgh,Lab C,Thu,1-2 PM,Lab,0.711,False,False,False,False,False,True,False
+Div B,cn,dfgh,Lab C,Thu,2-3 PM,Lab,0.711,False,False,False,False,False,False,True
+Div B,cn,dfgh,Room 101,Mon,11-12 PM,Theory,0.815,False,False,False,False,False,False,False
+Div B,os,wer,Lab D,Tue,11-12 PM,Theory,0.826,False,False,False,False,False,False,False
+Div B,pec,adsdd,Room 101,Wed,11-12 PM,Theory,0.811,False,False,False,False,False,False,False
+Div B,os,wer,Lab D,Fri,11-12 PM,Lab,0.825,False,False,False,False,False,True,False
+Div B,os,wer,Lab D,Fri,1-2 PM,Lab,0.825,False,False,False,False,False,False,True
+Div B,wdad,dfgh,Lab E,Mon,1-2 PM,Lab,0.683,False,False,False,False,False,True,False
+Div B,wdad,dfgh,Lab E,Mon,2-3 PM,Lab,0.683,False,False,False,False,False,False,True
+Div B,wdad,dfgh,Room 101,Tue,1-2 PM,Theory,0.679,False,False,False,False,False,False,False
+Div B,wdad,dfgh,Lab E,Fri,2-3 PM,Lab,0.586,False,False,False,False,False,True,False
+Div B,wdad,dfgh,Lab E,Fri,3-4 PM,Lab,0.586,False,False,False,False,False,False,True
+Div B,wdad,dfgh,Lab E,Wed,2-3 PM,Theory,0.586,False,False,False,False,False,False,False
+Div C,wdad,sdfd,Room 202,Thu,9-10 AM,Theory,0.826,False,False,False,False,False,False,False
+Div C,pec,asds,Room 202,Mon,9-10 AM,Theory,0.876,False,False,False,False,False,False,False
+Div C,pec,asds,Lab C,Tue,9-10 AM,Theory,0.872,False,False,False,False,False,False,False
+Div C,os,aasd,Lab F,Wed,9-10 AM,Lab,0.885,False,False,False,False,False,True,False
+Div C,os,aasd,Lab F,Wed,10-11 AM,Lab,0.885,False,False,False,False,False,False,True
+Div C,pec,asds,Lab F,Fri,9-10 AM,Lab,0.87,False,False,False,False,False,True,False
+Div C,pec,asds,Lab F,Fri,10-11 AM,Lab,0.87,False,False,False,False,False,False,True
+Div C,wdad,sdfd,Lab F,Mon,10-11 AM,Lab,0.792,False,False,False,False,False,True,False
+Div C,wdad,sdfd,Lab F,Mon,11-12 PM,Lab,0.792,False,False,False,False,False,False,True
+Div C,os,aasd,Room 202,Thu,10-11 AM,Theory,0.873,False,False,False,False,False,False,False
+Div C,pec,asds,Lab C,Thu,11-12 PM,Theory,0.814,False,False,False,False,False,False,False
+Div C,wdad,sdfd,Room 202,Tue,10-11 AM,Theory,0.793,False,False,False,False,False,False,False
+Div C,mdm,sfd,Room 101,Tue,11-12 PM,Theory,0.646,False,False,False,False,False,False,False
+Div C,mdm,sfd,Lab C,Fri,11-12 PM,Lab,0.642,False,False,False,False,False,True,False
+Div C,mdm,sfd,Lab C,Fri,1-2 PM,Lab,0.642,False,False,False,False,False,False,True
+Div C,cn,asdf,Room 202,Wed,11-12 PM,Theory,0.8,False,False,False,False,False,False,False
+Div C,cn,asdf,Lab C,Mon,1-2 PM,Lab,0.705,False,False,False,False,False,True,False
+Div C,cn,asdf,Lab C,Mon,2-3 PM,Lab,0.705,False,False,False,False,False,False,True
+Div C,cn,asdf,Room 103,Wed,1-2 PM,Theory,0.7,False,False,False,False,False,False,False
+Div C,mdm,sfd,Room 101,Thu,1-2 PM,Theory,0.607,False,False,False,False,False,False,False
+Div C,os,aasd,Room 202,Tue,1-2 PM,Theory,0.729,False,False,False,False,False,False,False
+Div C,wdad,sdfd,Lab A,Wed,2-3 PM,Lab,0.577,False,False,False,False,False,True,False
+Div C,wdad,sdfd,Lab A,Wed,3-4 PM,Lab,0.577,False,False,False,False,False,False,True
+Div C,wdad,sdfd,Room 101,Fri,2-3 PM,Theory,0.577,False,False,False,False,False,False,False
+Div C,mdm,sfd,Lab F,Thu,4-5PM,Theory,0.294,False,False,False,False,False,False,False
+Div D,mdm,sdv,Lab E,Thu,9-10 AM,Theory,0.693,False,False,False,False,False,False,False
+Div D,wdad,sdsdf,Lab E,Mon,9-10 AM,Lab,0.824,False,False,False,False,False,True,False
+Div D,wdad,sdsdf,Lab E,Mon,10-11 AM,Lab,0.824,False,False,False,False,False,False,True
+Div D,os,aasfd,Lab E,Tue,9-10 AM,Theory,0.887,False,False,False,False,False,False,False
+Div D,pec,dfhf,Lab E,Wed,9-10 AM,Theory,0.868,False,False,False,False,False,False,False
+Div D,mdm,sdv,Lab E,Fri,9-10 AM,Theory,0.69,False,False,False,False,False,False,False
+Div D,cn,assffs,Lab E,Thu,10-11 AM,Theory,0.848,False,False,False,False,False,False,False
+Div D,pec,dfhf,Lab E,Tue,10-11 AM,Theory,0.848,False,False,False,False,False,False,False
+Div D,wdad,sdsdf,Lab E,Wed,10-11 AM,Theory,0.791,False,False,False,False,False,False,False
+Div D,pec,dfhf,Lab E,Fri,10-11 AM,Theory,0.847,False,False,False,False,False,False,False
+Div D,wdad,sdsdf,Lab E,Thu,11-12 PM,Lab,0.761,False,False,False,False,False,True,False
+Div D,wdad,sdsdf,Lab E,Thu,1-2 PM,Lab,0.761,False,False,False,False,False,False,True
+Div D,cn,assffs,Lab E,Mon,11-12 PM,Theory,0.807,False,False,False,False,False,False,False
+Div D,wdad,sdsdf,Room 103,Mon,2-3 PM,Theory,0.573,False,False,False,False,False,False,False
+Div D,wdad,sdsdf,Lab E,Tue,11-12 PM,Theory,0.755,False,False,False,False,False,False,False
+Div D,cn,assffs,Lab E,Wed,11-12 PM,Lab,0.8,False,False,False,False,False,True,False
+Div D,cn,assffs,Lab E,Wed,1-2 PM,Lab,0.8,False,False,False,False,False,False,True
+Div D,pec,dfhf,Lab E,Fri,11-12 PM,Lab,0.804,False,False,False,False,False,True,False
+Div D,pec,dfhf,Lab E,Fri,1-2 PM,Lab,0.804,False,False,False,False,False,False,True
+Div D,os,aasfd,Room 202,Thu,2-3 PM,Theory,0.618,False,False,False,False,False,False,False
+Div D,mdm,sdv,Lab A,Fri,3-4 PM,Theory,0.445,False,False,False,False,False,False,False
+Div D,mdm,sdv,Lab C,Wed,2-3 PM,Lab,0.559,False,False,False,False,False,True,False
+Div D,mdm,sdv,Lab C,Wed,3-4 PM,Lab,0.559,False,False,False,False,False,False,True
+Div D,os,aasfd,Lab E,Tue,1-2 PM,Lab,0.727,False,False,False,False,False,True,False
+Div D,os,aasfd,Lab E,Tue,2-3 PM,Lab,0.727,False,False,False,False,False,False,True
+Div E,pec,dgf,Lab C,Thu,9-10 AM,Lab,0.88,False,False,False,False,False,True,False
+Div E,pec,dgf,Lab C,Thu,10-11 AM,Lab,0.88,False,False,False,False,False,False,True
+Div E,os,dfb,Lab C,Mon,9-10 AM,Lab,0.894,False,False,False,False,False,True,False
+Div E,os,dfb,Lab C,Mon,10-11 AM,Lab,0.894,False,False,False,False,False,False,True
+Div E,mdm,svfd,Lab C,Fri,9-10 AM,Lab,0.704,False,False,False,False,False,True,False
+Div E,mdm,svfd,Lab C,Fri,10-11 AM,Lab,0.704,False,False,False,False,False,False,True
+Div E,wdad,xcv c,Room 101,Wed,9-10 AM,Theory,0.835,False,False,False,False,False,False,False
+Div E,pec,dgf,Room 202,Tue,9-10 AM,Theory,0.878,False,False,False,False,False,False,False
+Div E,wdad,xcv c,Lab C,Tue,10-11 AM,Lab,0.805,False,False,False,False,False,True,False
+Div E,wdad,xcv c,Lab C,Tue,11-12 PM,Lab,0.805,False,False,False,False,False,False,True
+Div E,mdm,svfd,Room 102,Fri,2-3 PM,Theory,0.558,False,False,False,False,False,False,False
+Div E,os,dfb,Room 101,Wed,10-11 AM,Theory,0.873,False,False,False,False,False,False,False
+Div E,pec,dgf,Room 202,Mon,11-12 PM,Theory,0.818,False,False,False,False,False,False,False
+Div E,cn,dvfd,Room 202,Thu,11-12 PM,Theory,0.814,False,False,False,False,False,False,False
+Div E,mdm,svfd,Lab A,Wed,11-12 PM,Theory,0.657,False,False,False,False,False,False,False
+Div E,cn,dvfd,Room 101,Fri,11-12 PM,Theory,0.807,False,False,False,False,False,False,False
+Div E,pec,dgf,Room 103,Fri,1-2 PM,Theory,0.712,False,False,False,False,False,False,False
+Div E,os,dfb,Lab D,Thu,1-2 PM,Theory,0.735,False,False,False,False,False,False,False
+Div E,mdm,svfd,Room 101,Mon,1-2 PM,Theory,0.611,False,False,False,False,False,False,False
+Div E,wdad,xcv c,Lab A,Wed,1-2 PM,Theory,0.68,False,False,False,False,False,False,False
+Div E,wdad,xcv c,Lab A,Thu,2-3 PM,Lab,0.588,False,False,False,False,False,True,False
+Div E,wdad,xcv c,Lab A,Thu,3-4 PM,Lab,0.588,False,False,False,False,False,False,True
+Div E,cn,dvfd,Lab D,Tue,1-2 PM,Lab,0.71,False,False,False,False,False,True,False
+Div E,cn,dvfd,Lab D,Tue,2-3 PM,Lab,0.71,False,False,False,False,False,False,True
+Div E,wdad,xcv c,Room 101,Mon,2-3 PM,Theory,0.588,False,False,False,False,False,False,False
