@@ -450,8 +450,18 @@ def build_load_summary(divisions, all_entries, days):
 # ══════════════════════════════════════════════════════════════
 
 @app.route("/")
-def index():
-    return render_template("index.html")
+def home():
+    return render_template("home.html")
+
+
+@app.route("/timetable")
+def timetable_page():
+    return render_template("timetable.html")
+
+
+@app.route("/analytics")
+def analytics_page():
+    return render_template("analytics.html")
 
 
 @app.route("/generate", methods=["POST"])

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}Smart Timetable Generator{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css"/>
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<div class="bg-gradient" aria-hidden="true"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<div id="particles" class="particles" aria-hidden="true"></div>
+
+<nav class="site-nav">
+  <a href="/" class="nav-brand">
+    <span class="nav-logo">⏱</span>
+    <span class="nav-brand-text">Smart<span class="accent">Timetable</span></span>
+  </a>
+  <div class="nav-links">
+    <a href="/" class="nav-link {% if active == 'home' %}active{% endif %}">About Project</a>
+    <a href="/timetable" class="nav-link {% if active == 'timetable' %}active{% endif %}">Generate</a>
+    <a href="/analytics" class="nav-link {% if active == 'analytics' %}active{% endif %}">Analytics</a>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer class="footer">
+  Smart Time Table Generator · RL + LSTM + Heuristic Search · Flask + ONNX
+</footer>
+
+<script src="/static/common.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -19,13 +19,13 @@ const ALL_DAYS = [
 ];
 
 const DIV_COLORS = [
-  { bg:"rgba(0,212,170,0.14)",  border:"rgba(0,212,170,0.34)",  text:"#5ee8c8", active:"#00d4aa", bar:"#00d4aa" },
-  { bg:"rgba(124,92,252,0.14)", border:"rgba(124,92,252,0.34)", text:"#c4b9ff", active:"#7c5cfc", bar:"#7c5cfc" },
-  { bg:"rgba(244,93,150,0.14)", border:"rgba(244,93,150,0.34)", text:"#f9a8d4", active:"#f45d96", bar:"#f45d96" },
-  { bg:"rgba(56,189,248,0.13)", border:"rgba(56,189,248,0.34)", text:"#7dd3fc", active:"#38bdf8", bar:"#38bdf8" },
-  { bg:"rgba(245,200,66,0.12)", border:"rgba(245,200,66,0.34)", text:"#fde68a", active:"#f5c842", bar:"#f5c842" },
-  { bg:"rgba(52,211,153,0.12)", border:"rgba(52,211,153,0.34)", text:"#6ee7b7", active:"#34d399", bar:"#34d399" },
-  { bg:"rgba(251,146,60,0.12)", border:"rgba(251,146,60,0.34)", text:"#fcd34d", active:"#fb923c", bar:"#fb923c" },
+  { bg:"rgba(192,225,210,0.55)", border:"rgba(142,178,162,0.6)", text:"#3a5a4e", active:"#C0E1D2", bar:"#8eb8a8" },
+  { bg:"rgba(220,155,155,0.35)", border:"rgba(220,155,155,0.55)",text:"#6e4545", active:"#DC9B9B", bar:"#DC9B9B" },
+  { bg:"rgba(246,244,232,0.9)", border:"rgba(192,225,210,0.8)", text:"#4a5f55", active:"#b5d9c8", bar:"#a8d4c4" },
+  { bg:"rgba(192,225,210,0.4)",  border:"rgba(142,178,162,0.5)", text:"#3d5248", active:"#C0E1D2", bar:"#7a9e90" },
+  { bg:"rgba(220,155,155,0.25)", border:"rgba(220,155,155,0.45)",text:"#7a5050", active:"#e8b4b4", bar:"#DC9B9B" },
+  { bg:"rgba(229,238,228,0.85)", border:"rgba(192,225,210,0.7)", text:"#3a4f47", active:"#C0E1D2", bar:"#8eb8a8" },
+  { bg:"rgba(246,244,232,0.95)",border:"rgba(220,155,155,0.4)", text:"#5a4545", active:"#DC9B9B", bar:"#d4a5a5" },
 ];
 
 const dc = i => DIV_COLORS[i % DIV_COLORS.length];
@@ -46,34 +46,19 @@ const state = {
    INITIALIZATION
 ══════════════════════════════════════════════ */
 document.addEventListener("DOMContentLoaded", () => {
-  buildParticles();
   renderDayPicker();
   loadDemo();
   enableEnterKeys();
 });
 
-function buildParticles() {
-  const container = document.getElementById("particles");
-  if (!container) return;
-  const colours   = ["#00d4aa","#7c5cfc","#f45d96","#38bdf8","#f5c842"];
-  
-  for (let i = 0; i < 35; i++) {
-    const p   = document.createElement("div");
-    p.className = "particle";
-    const sz  = Math.random() * 5 + 2;
-    const col = colours[i % colours.length];
-    p.style.cssText = `
-      width:${sz}px;
-      height:${sz}px;
-      background:${col};
-      left:${Math.random()*100}%;
-      bottom: -10px;
-      position: absolute;
-      animation: float ${Math.random()*14+10}s linear infinite;
-      animation-delay: ${Math.random()*20}s;
-      box-shadow: 0 0 ${sz*2}px ${col};
-    `;
-    container.appendChild(p);
+function saveRunForAnalytics(data) {
+  try {
+    sessionStorage.setItem("timetableLastRun", JSON.stringify({
+      ...data,
+      savedAt: new Date().toISOString(),
+    }));
+  } catch (e) {
+    console.warn("Could not save analytics data", e);
   }
 }
 
@@ -147,20 +132,25 @@ function toggleDay(key) {
 function loadDemo() {
   state.selectedDays = ["Mon","Tue","Wed","Thu","Fri"];
   state.divisions    = ["Div A","Div B","Div C","Div D","Div E"];
+
+  // UPDATED DEMO SUBJECTS WITH MULTIPLE TEACHERS
   const demoSubjects = [
-    { name:"pec",  teacher:"dgf",   lecturesPerWeek:3, hasLab:true, labSessionsPerWeek:1 },
-    { name:"mdm",  teacher:"svfd",  lecturesPerWeek:3, hasLab:true, labSessionsPerWeek:1 },
-    { name:"os",   teacher:"dfb",   lecturesPerWeek:2, hasLab:true, labSessionsPerWeek:1 },
-    { name:"cn",   teacher:"dvfd",  lecturesPerWeek:2, hasLab:true, labSessionsPerWeek:1 },
-    { name:"wdad", teacher:"xcv c", lecturesPerWeek:3, hasLab:true, labSessionsPerWeek:2 },
+    { name:"pec",  teacher:"Prof. Patil / Prof. Sharma / Prof. Iyer", lecturesPerWeek:3, hasLab:true, labSessionsPerWeek:1 },
+    { name:"mdm",  teacher:"Prof. Kulkarni / Prof. Singh / Prof. Mehta", lecturesPerWeek:3, hasLab:true, labSessionsPerWeek:1 },
+    { name:"os",   teacher:"Prof. Joshi / Prof. Khan / Prof. Nair", lecturesPerWeek:2, hasLab:true, labSessionsPerWeek:1 },
+    { name:"cn",   teacher:"Prof. Gupta / Prof. Deshmukh / Prof. Rao", lecturesPerWeek:2, hasLab:true, labSessionsPerWeek:1 },
+    { name:"wdad", teacher:"Prof. Shah / Prof. Verma / Prof. Reddy", lecturesPerWeek:3, hasLab:true, labSessionsPerWeek:2 },
   ];
+
+  // Assign slightly varied teachers per division
   state.divisionSubjects = {
     "Div A": demoSubjects.map(s => ({ ...s })),
-    "Div B": demoSubjects.map(s => ({ ...s })),
-    "Div C": demoSubjects.map(s => ({ ...s })),
+    "Div B": demoSubjects.map(s => ({ ...s, teacher: s.teacher.split(" / ").reverse().join(" / ") })),
+    "Div C": demoSubjects.map(s => ({ ...s, teacher: s.teacher.split(" / ")[1] + " / " + s.teacher.split(" / ")[0] })),
     "Div D": demoSubjects.map(s => ({ ...s })),
-    "Div E": demoSubjects.map(s => ({ ...s })),
+    "Div E": demoSubjects.map(s => ({ ...s, teacher: s.teacher })),
   };
+
   state.rooms = ["Room 101","Room 102","Room 103","Lab A","Lab B"];
   state.slots = ["9-10 AM","10-11 AM","11-12 PM","1-2 PM","2-3 PM","3-4 PM"];
   state.activeDivTab = state.divisions[0];
@@ -282,7 +272,7 @@ function renderDivSelector() {
     const c  = dc(i);
     const active = div === state.activeDivTab;
     const style  = active
-      ? `background:${c.active};color:#fff;border-color:${c.active};box-shadow:0 0 12px ${c.active}44`
+      ? `background:${c.active};color:#3a4f47;border-color:${c.active};box-shadow:0 0 12px ${c.active}44`
       : `border-color:${c.border};color:${c.text}`;
     return `<button class="div-tab ${active ? "active" : ""}" style="${style}"
               onclick="setActiveDivTab('${esc(div)}')">${esc(div)}</button>`;
@@ -415,8 +405,9 @@ async function generateTimetable() {
       return; 
     }
     
+    saveRunForAnalytics(data);
     renderResults(data);
-    
+
     if (data.lstmAdvice) {
       renderLstmAdvice(data.lstmAdvice);
     }
@@ -449,19 +440,19 @@ function renderLstmAdvice(advice) {
   const warnings = advice.patternWarnings || [];
 
   const insightsHTML = insights.map(msg => `
-    <div class="analysis-item" style="margin-bottom:10px; color:#00d4aa;">
+    <div class="analysis-item" style="margin-bottom:10px; color:#5a7a6e;">
       <span>💡</span> <span class="insight-text">${esc(msg)}</span>
     </div>
   `).join("");
   
   const warningsHTML = warnings.map(msg => `
-    <div class="analysis-item" style="margin-bottom:10px; color:#fb923c;">
+    <div class="analysis-item" style="margin-bottom:10px; color:#9a6b6b;">
       <span>⚠️</span> <span class="warning-text">${esc(msg)}</span>
     </div>
   `).join("");
 
   anchor.innerHTML = `
-    <div class="card lstm-card" style="margin-top:24px; border: 2px solid #00d4aa; animation: slideUp 0.5s ease-out;">
+    <div class="card lstm-card" style="margin-top:24px; animation: slideUp 0.5s ease-out;">
       <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
         <div style="display:flex; align-items:center; gap:12px;">
           <span style="font-size:1.8rem;">🧠</span>
@@ -527,7 +518,7 @@ function renderResults(data) {
       btn.id = `rtab-${divIdx}`;
       btn.textContent = div;
       btn.style.cssText = isFirst
-        ? `background:${c.active};border-color:${c.active};color:#fff;`
+        ? `background:${c.active};border-color:${c.active};color:#3a4f47;`
         : `border-color:${c.border};color:${c.text}`;
       btn.addEventListener("click", () => switchTab(divIdx, divisions));
       tabBar.appendChild(btn);
@@ -695,7 +686,7 @@ function switchTab(idx, divisions) {
     const c = dc(i);
     if (i === idx) {
       tab.classList.add("active");
-      tab.style.cssText = `background:${c.active};border-color:${c.active};color:#fff;box-shadow:0 0 12px ${c.active}55`;
+      tab.style.cssText = `background:${c.active};border-color:${c.active};color:#3a4f47;box-shadow:0 0 12px ${c.active}55`;
       panel.classList.add("active");
     } else {
       tab.classList.remove("active");

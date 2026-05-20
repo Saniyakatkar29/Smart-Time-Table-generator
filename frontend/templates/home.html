@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% set active = 'home' %}
+{% block title %}About · Smart Timetable Generator{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<header class="page-hero">
+  <div class="hero-badge"><span class="badge-dot"></span>AI-Powered Academic Scheduling</div>
+  <h1 class="hero-title">Smart Department <span class="gradient-text">Timetable</span></h1>
+  <p class="hero-subtitle">
+    Conflict-free, multi-division timetables using Reinforcement Learning, LSTM slot scoring,
+    and heuristic search — with fast ONNX inference on CPU.
+  </p>
+</header>
+
+<main class="container container-wide">
+  <section class="card">
+    <div class="card-header">
+      <div class="card-icon">🎯</div>
+      <div>
+        <h2 class="card-title">What This Project Does</h2>
+        <p class="card-sub">Automates weekly timetable creation for multiple divisions, teachers, rooms, and lab blocks.</p>
+      </div>
+    </div>
+    <p class="prose">
+      You configure working days, divisions, subjects (theory + optional 2-hour labs), rooms, and time slots.
+      The system runs hundreds of RL episodes, scores every candidate slot with an LSTM model, filters conflicts with
+      heuristics, and returns the best conflict-minimized schedule with workload and quality analytics.
+    </p>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-icon">⚙️</div>
+      <h2 class="card-title">How It Works</h2>
+    </div>
+    <div class="flow-diagram">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h3>Input</h3>
+        <p>Days, divisions, subjects, teachers, theory hours, lab sessions (2 hr), rooms, slots.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h3>Heuristic Filter</h3>
+        <p>Removes teacher/room/division clashes and overload; lab pairs need consecutive slots.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h3>LSTM Score</h3>
+        <p>ONNX model rates each slot 0–1 (morning hard subjects, lab pairs, load patterns).</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h3>RL Agent</h3>
+        <p>Q-learning picks actions over 500 episodes; keeps the best conflict-free timetable.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step highlight">
+        <div class="flow-num">5</div>
+        <h3>Output</h3>
+        <p>Per-division grids, LSTM advice, load heatmaps, analytics charts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tech-grid">
+    <article class="tech-card">
+      <div class="tech-icon">🧠</div>
+      <h3>Reinforcement Learning</h3>
+      <p>Multi-division Q-table with ε-greedy exploration. Reward penalizes clashes and rewards LSTM-aligned slots.</p>
+      <span class="tech-tag">Python · Custom RL</span>
+    </article>
+    <article class="tech-card">
+      <div class="tech-icon">📈</div>
+      <h3>LSTM Advisor</h3>
+      <p>Trained on scheduling patterns; deployed via ONNX Runtime for ~2s startup and fast batch scoring.</p>
+      <span class="tech-tag">Keras → ONNX · onnxruntime</span>
+    </article>
+    <article class="tech-card">
+      <div class="tech-icon">🔍</div>
+      <h3>Heuristic Search</h3>
+      <p>Pre-filters valid (day, slot, room) candidates before RL/LSTM ranking — morning bias for hard subjects.</p>
+      <span class="tech-tag">Rule-based · 60/40 blend</span>
+    </article>
+    <article class="tech-card">
+      <div class="tech-icon">🌐</div>
+      <h3>Web Stack</h3>
+      <p>Flask REST API, responsive 3-page UI, Chart.js analytics, session-persisted run metrics.</p>
+      <span class="tech-tag">Flask · HTML · CSS · JS</span>
+    </article>
+    <article class="tech-card">
+      <div class="tech-icon">🔬</div>
+      <h3>Lab Scheduling</h3>
+      <p>Subjects marked “Has lab” get 2-hour consecutive blocks; theory remains 1 slot per lecture.</p>
+      <span class="tech-tag">2 hr blocks · Lab rooms</span>
+    </article>
+    <article class="tech-card">
+      <div class="tech-icon">⚡</div>
+      <h3>Performance</h3>
+      <p>No TensorFlow at runtime; lightweight ONNX (~42KB model). Training optional via separate requirements.</p>
+      <span class="tech-tag">Fast deploy · CPU inference</span>
+    </article>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <div class="card-icon">📦</div>
+      <h2 class="card-title">Tech Stack Summary</h2>
+    </div>
+    <div class="stack-table-wrap">
+      <table class="stack-table">
+        <thead><tr><th>Layer</th><th>Technologies</th></tr></thead>
+        <tbody>
+          <tr><td>Backend</td><td>Python, Flask, NumPy, scikit-learn</td></tr>
+          <tr><td>AI / ML</td><td>LSTM (TensorFlow train), ONNX Runtime (inference), Q-Learning RL</td></tr>
+          <tr><td>Frontend</td><td>HTML5, CSS3, Vanilla JavaScript, Chart.js</td></tr>
+          <tr><td>Data</td><td>CSV training export, pickle scaler, ONNX model weights</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cta-row">
+      <a href="/timetable" class="btn btn-primary">⚡ Generate Timetable</a>
+      <a href="/analytics" class="btn btn-ghost">📊 View Analytics</a>
+    </div>
+  </section>
+</main>
+{% endblock %}

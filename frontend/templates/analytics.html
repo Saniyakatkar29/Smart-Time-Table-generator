@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% set active = 'analytics' %}
+{% block title %}Analytics · Smart Timetable{% endblock %}
+{% block body_class %}page-analytics{% endblock %}
+
+{% block head_extra %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<header class="page-hero page-hero-compact">
+  <div class="hero-badge"><span class="badge-dot"></span>Performance Dashboard</div>
+  <h1 class="hero-title">Project <span class="gradient-text">Analytics</span></h1>
+  <p class="hero-subtitle">Charts from your latest generation — or illustrative system metrics.</p>
+</header>
+
+<main class="container container-wide">
+  <div id="analytics-empty" class="card analytics-empty" style="display:none">
+    <p>No timetable generated yet.</p>
+    <a href="/timetable" class="btn btn-primary">Generate a Timetable First</a>
+  </div>
+
+  <div id="analytics-dashboard">
+    <div class="stats-row" id="analytics-stats-row"></div>
+
+    <div class="charts-grid">
+      <section class="card chart-card">
+        <h3 class="chart-title">Overall Quality Score</h3>
+        <p class="chart-sub">Composite: conflict-free · LSTM · load balance</p>
+        <div class="chart-wrap chart-wrap-sm"><canvas id="chart-quality-gauge"></canvas></div>
+      </section>
+      <section class="card chart-card">
+        <h3 class="chart-title">Score Breakdown</h3>
+        <p class="chart-sub">Weighted components (%)</p>
+        <div class="chart-wrap"><canvas id="chart-breakdown"></canvas></div>
+      </section>
+      <section class="card chart-card chart-card-wide">
+        <h3 class="chart-title">RL Training Progress (Simulated)</h3>
+        <p class="chart-sub">Episode quality improves as conflicts drop — illustrative curve</p>
+        <div class="chart-wrap chart-wrap-tall"><canvas id="chart-rl-training"></canvas></div>
+      </section>
+      <section class="card chart-card">
+        <h3 class="chart-title">Session Mix</h3>
+        <p class="chart-sub">Theory vs 2-hour lab slots placed</p>
+        <div class="chart-wrap"><canvas id="chart-session-mix"></canvas></div>
+      </section>
+      <section class="card chart-card">
+        <h3 class="chart-title">LSTM Slot Scores</h3>
+        <p class="chart-sub">Distribution of per-lecture quality scores</p>
+        <div class="chart-wrap"><canvas id="chart-lstm-hist"></canvas></div>
+      </section>
+      <section class="card chart-card chart-card-wide">
+        <h3 class="chart-title">Teacher Workload (per day)</h3>
+        <p class="chart-sub">From latest timetable generation</p>
+        <div class="chart-wrap chart-wrap-tall"><canvas id="chart-teacher-load"></canvas></div>
+      </section>
+      <section class="card chart-card chart-card-wide">
+        <h3 class="chart-title">Lectures per Division</h3>
+        <p class="chart-sub">Total scheduled slots by division</p>
+        <div class="chart-wrap"><canvas id="chart-div-totals"></canvas></div>
+      </section>
+      <section class="card chart-card chart-card-wide">
+        <h3 class="chart-title">System Architecture Performance</h3>
+        <p class="chart-sub">Relative contribution of each AI layer (design targets)</p>
+        <div class="chart-wrap"><canvas id="chart-arch-radar"></canvas></div>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/analytics.js"></script>
+{% endblock %}
